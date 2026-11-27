@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobStart — Поиск работы</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <div class="logo">Job<span>Start</span></div>
+        <div class="avatar">JA</div>
+    </header>
+    <main>
+        <section id="home" class="screen active">
+            <div class="welcome">
+                <p class="muted">Добро пожаловать!</p>
+                <h1>Найди работу<br>своей мечты ✨</h1>
+                <p class="description">Ты ближе к своей карьере, чем думаешь.</p>
+            </div>
+            <div class="search-box">
+                <span>⌕</span>
+                <input id="searchHome" type="text" placeholder="Должность или компания">
+                <button onclick="searchJobs()">Найти</button>
+            </div>
+            <h2>Популярные категории</h2>
+            <div class="categories">
+                <button onclick="filterCategory('Дизайн')">🎨 Дизайн</button>
+                <button onclick="filterCategory('IT')">💻 IT</button>
+                <button onclick="filterCategory('Маркетинг')">📱 Маркетинг</button>
+                <button onclick="filterCategory('Продажи')">💼 Продажи</button>
+            </div>
+            <div class="section-heading">
+                <h2>Рекомендуем для тебя</h2>
+                <button class="text-button" onclick="showScreen('jobs')">Все вакансии →</button>
+            </div>
+            <div id="homeJobs" class="job-list"></div>
+        </section>
+
+        <section id="jobs" class="screen">
+            <h1>Вакансии</h1>
+            <p class="muted">Найди подходящую работу</p>
+            <div class="search-box">
+                <span>⌕</span>
+                <input id="searchJobsInput" type="text" placeholder="Поиск вакансий">
+                <button onclick="searchJobsPage()">Найти</button>
+            </div>
+            <div class="filters">
+                <button class="filter active" onclick="filterCategory('Все')">Все</button>
+                <button class="filter" onclick="filterCategory('IT')">IT</button>
+                <button class="filter" onclick="filterCategory('Дизайн')">Дизайн</button>
+                <button class="filter" onclick="filterCategory('Маркетинг')">Маркетинг</button>
+            </div>
+            <div id="allJobs" class="job-list"></div>
+        </section>
+
+        <section id="details" class="screen">
+            <button class="back" onclick="showScreen('jobs')">← Назад</button>
+            <div id="jobDetails"></div>
+        </section>
+
+        <section id="favorites" class="screen">
+            <h1>Избранное ♡</h1>
+            <p class="muted">Сохранённые вакансии</p>
+            <div id="favoriteJobs" class="job-list"></div>
+        </section>
+
+        <section id="profile" class="screen">
+            <h1>Мой профиль</h1>
+            <div class="profile-card">
+                <div class="big-avatar">JA</div>
+                <h2>Жасмина Ахмет</h2>
+                <p class="muted">Соискатель</p>
+            </div>
+            <div class="profile-info">
+                <div>👤 Личные данные <span>→</span></div>
+                <div>📄 Моё резюме <span>→</span></div>
+                <div>📨 Мои отклики <span>→</span></div>
+                <div>⚙️ Настройки <span>→</span></div>
+            </div>
+        </section>
+
+        <section id="application" class="screen">
+            <button class="back" onclick="showScreen('details')">← Назад</button>
+            <h1>Отклик на вакансию</h1>
+            <p class="muted">Заполни форму, чтобы отправить заявку работодателю.</p>
+            <form id="applicationForm">
+                <label>Твоё имя</label>
+                <input type="text" placeholder="Введите имя" required>
+                <label>Email</label>
+                <input type="email" placeholder="example@mail.com" required>
+                <label>Номер телефона</label>
+                <input type="tel" placeholder="+7 777 000 00 00" required>
+                <label>О себе</label>
+                <textarea placeholder="Расскажи немного о себе и своих навыках..." required></textarea>
+                <button class="primary full" type="submit">Отправить отклик</button>
+            </form>
+        </section>
+
+        <section id="success" class="screen success-screen">
+            <div class="success-icon">✓</div>
+            <h1>Отклик отправлен!</h1>
+            <p class="muted">Твоя заявка успешно отправлена. Желаем удачи! 💜</p>
+            <button class="primary full" onclick="showScreen('home')">На главную</button>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button onclick="showScreen('home')" class="nav-item active" data-page="home"><span>⌂</span>Главная</button>
+        <button onclick="showScreen('jobs')" class="nav-item" data-page="jobs"><span>⌕</span>Поиск</button>
+        <button onclick="showScreen('favorites')" class="nav-item" data-page="favorites"><span>♡</span>Избранное</button>
+        <button onclick="showScreen('profile')" class="nav-item" data-page="profile"><span>◉</span>Профиль</button>
+    </nav>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
